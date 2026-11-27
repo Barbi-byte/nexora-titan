@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>NEXORA TITAN | Premium PC Building</title>
+<style>
+:root {
+  --bg:#090909;
+  --panel:#141414;
+  --gold:#c9a34a;
+  --white:#f5f5f5;
+  --muted:#999;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial, sans-serif;
+  line-height:1.6;
+}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(9,9,9,.96);
+  border-bottom:1px solid #292929;
+  padding:18px 7%;
+  display:flex;align-items:center;
+  justify-content:space-between;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:25px}
+nav a{
+  color:#ddd;text-decoration:none;font-size:13px;
+}
+nav a:hover{color:var(--gold)}
+.hero{
+  min-height:560px;padding:110px 8%;
+  display:flex;align-items:center;
+  background:
+  linear-gradient(90deg,#090909 10%,rgba(9,9,9,.88) 50%,rgba(9,9,9,.25)),
+  url('https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.hero-content{max-width:650px}
+.eyebrow{
+  color:var(--gold);letter-spacing:4px;
+  font-size:12px;font-weight:bold;
+}
+h1{
+  font-size:clamp(43px,7vw,76px);
+  line-height:1.05;margin:20px 0;
+  letter-spacing:-2px;
+}
+h1 span{color:var(--gold)}
+.hero p{color:#bbb;max-width:500px;margin-bottom:30px}
+.btn{
+  display:inline-block;padding:13px 25px;
+  background:var(--gold);color:#090909;
+  text-decoration:none;font-weight:bold;
+  border:1px solid var(--gold);
+  transition:.2s;
+}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn-outline{
+  background:transparent;color:var(--gold);
+  margin-left:10px;
+}
+section{padding:85px 8%}
+.section-top{text-align:center;margin-bottom:45px}
+.section-top h2{font-size:34px;margin-bottom:10px}
+.section-top h2 span{color:var(--gold)}
+.section-top p{color:var(--muted)}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid #292929;
+  overflow:hidden;
+  transition:.25s;
+}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card img{width:100%;height:210px;object-fit:cover}
+.card-content{padding:23px}
+.tag{
+  color:var(--gold);font-size:11px;
+  letter-spacing:2px;font-weight:bold;
+}
+.card h3{margin:10px 0}
+.card p{color:var(--muted);font-size:14px}
+.price{color:var(--gold);font-size:21px;font-weight:bold;margin:15px 0}
+.text-link{color:var(--gold);text-decoration:none;font-size:13px}
+.dark-section{background:#101010}
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:25px;
+}
+.feature{
+  padding:28px;background:#171717;
+  border-top:2px solid var(--gold);
+}
+.feature h3{margin-bottom:10px}
+.feature p{color:var(--muted);font-size:14px}
+.feature-icon{font-size:27px;margin-bottom:12px}
+.contact{text-align:center}
+.contact p{color:var(--muted);margin:12px 0 25px}
+footer{
+  padding:30px 8%;border-top:1px solid #292929;
+  display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;color:var(--muted);
+  font-size:12px;
+}
+footer span{color:var(--gold)}
+@media(max-width:750px){
+  header{flex-wrap:wrap;gap:15px}
+  nav{gap:13px;flex-wrap:wrap}
+  nav a{font-size:12px}
+  .hero{min-height:500px;padding:80px 7%}
+  .cards,.features{grid-template-columns:1fr}
+  section{padding:65px 7%}
+  .btn-outline{margin:12px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NEXORA <span>TITAN</span></div>
+  <nav>
+    <a href="#home">Főoldal</a>
+    <a href="#pcs">PC-k</a>
+    <a href="#components">Alkatrészek</a>
+    <a href="#about">Rólunk</a>
+    <a href="#contact">Kapcsolat</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">PREMIUM PC BUILDING</div>
+    <h1>POWER YOUR<br><span>WORLD.</span></h1>
+    <p>
+      Fedezd fel a gamer PC-k világát.
+      Ismerd meg a konfigurációkat, a legfontosabb
+      alkatrészeket és a számítógép-építés alapjait.
+    </p>
+    <a class="btn" href="#pcs">PC KONFIGURÁCIÓK</a>
+    <a class="btn btn-outline" href="#components">FELFEDEZÉS</a>
+  </div>
+</section>
+
+<section id="pcs">
+  <div class="section-top">
+    <div class="eyebrow">OUR CONFIGURATIONS</div>
+    <h2>GAMING <span>BUILDS</span></h2>
+    <p>Három példa konfiguráció különböző igényekre.</p>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80" alt="Gamer számítógép">
+      <div class="card-content">
+        <div class="tag">ENTRY LEVEL</div>
+        <h3>TITAN STARTER</h3>
+        <p>Belépő szintű gamer PC mindennapi játékhoz.</p>
+        <div class="price">250 000 Ft-tól*</div>
+        <a class="text-link" href="#contact">Részletek →</a>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80" alt="Gaming PC setup">
+      <div class="card-content">
+        <div class="tag">MID RANGE</div>
+        <h3>TITAN PRO</h3>
+        <p>Erős konfiguráció játékhoz és munkához.</p>
+        <div class="price">400 000 Ft-tól*</div>
+        <a class="text-link" href="#contact">Részletek →</a>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80" alt="Prémium gamer számítógép">
+      <div class="card-content">
+        <div class="tag">HIGH END</div>
+        <h3>TITAN ELITE</h3>
+        <p>Prémium kategóriás PC nagy teljesítményhez.</p>
+        <div class="price">650 000 Ft-tól*</div>
+        <a class="text-link" href="#contact">Részletek →</a>
+      </div>
+    </article>
+  </div>
+  <p style="color:#777;font-size:11px;margin-top:22px">
+    *Szemléltető, nem ellenőrzött árak. Ezek nem aktuális ajánlatok vagy megvásárolható termékek.
+  </p>
+</section>
+
+<section class="dark-section" id="components">
+  <div class="section-top">
+    <div class="eyebrow">PC HARDWARE</div>
+    <h2>KNOW YOUR <span>COMPONENTS</span></h2>
+    <p>A számítógép legfontosabb alkatrészei.</p>
+  </div>
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <h3>PROCESSOR</h3>
+      <p>A CPU végzi a számítógép számítási feladatait.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🎮</div>
+      <h3>GRAPHICS CARD</h3>
+      <p>A GPU felel a grafikai feladatok és játékok megjelenítéséért.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💾</div>
+      <h3>MEMORY & STORAGE</h3>
+      <p>A RAM az ideiglenes munkát segíti, az SSD az adatokat tárolja.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-top">
+    <div class="eyebrow">WHO WE ARE</div>
+    <h2>ABOUT <span>NEXORA TITAN</span></h2>
+    <p>
+      A NEXORA TITAN célja, hogy közelebb hozza az emberekhez
+      a PC building és a gaming technológia világát.
+      Konfigurációk, hardverismeretek és hasznos útmutatók
+      egyetlen helyen.
+    </p>
+  </div>
+</section>
+
+<section class="dark-section contact" id="contact">
+  <div class="eyebrow">GET IN TOUCH</div>
+  <h2>LET'S BUILD <span>SOMETHING.</span></h2>
+  <p>Kérdésed vagy ötleted van? Hamarosan itt találod az elérhetőségünket.</p>
+  <a class="btn" href="#home">VISSZA A FŐOLDALRA</a>
+</section>
+</main>
+
+<footer>
+  <div>© 2026 <span>NEXORA TITAN</span></div>
+  <div>PREMIUM PC BUILDING & TECHNOLOGY</div>
+</footer>
+
+</body>
+</html>
