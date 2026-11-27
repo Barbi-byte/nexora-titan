@@ -393,6 +393,23 @@ function titanCalculate(){
   }else if(messages.length===0){
     messages.push(count+' / 6 alkatrész kiválasztva.');
   }
+  const summary=document.getElementById('t-summary');
+
+if(summary){
+  summary.innerHTML=ids.map(id=>{
+    const s=get(id);
+    const option=s.selectedOptions[0];
+
+    if(!s.value) return '';
+
+    return `
+      <div class="summary-item">
+        <span>${id.toUpperCase()}</span>
+        <strong>${option.textContent}</strong>
+      </div>
+    `;
+  }).join('');
+}
 
   document.getElementById('t-total').textContent=
     total.toLocaleString('hu-HU')+' Ft';
