@@ -196,6 +196,111 @@ footer span{color:var(--gold)}
     *Szemléltető, nem ellenőrzött árak. Ezek nem aktuális ajánlatok vagy megvásárolható termékek.
   </p>
 </section>
+  
+<section id="configurator" style="background:#101010;padding:70px 8%;color:white">
+  <div style="text-align:center;margin-bottom:35px">
+    <p style="color:#c9a34a;letter-spacing:4px">BUILD YOUR DREAM PC</p>
+    <h2 style="font-size:35px">TITAN <span style="color:#c9a34a">CONFIGURATOR</span></h2>
+    <p style="color:#999">Állítsd össze a saját gamer PC-det!</p>
+  </div>
+
+  <div style="max-width:700px;margin:auto;background:#181818;border:1px solid #c9a34a;padding:25px;border-radius:12px">
+    <label>Processzor</label>
+    <select id="cpu" onchange="calculate()" class="choice">
+      <option value="0">Válassz processzort</option>
+      <option value="65000">AMD Ryzen 5 5600 – 65 000 Ft</option>
+      <option value="85000">AMD Ryzen 5 7600 – 85 000 Ft</option>
+      <option value="125000">AMD Ryzen 7 7800X3D – 125 000 Ft</option>
+    </select>
+
+    <label>Videokártya</label>
+    <select id="gpu" onchange="calculate()" class="choice">
+      <option value="0">Válassz videokártyát</option>
+      <option value="95000">Radeon RX 6600 – 95 000 Ft</option>
+      <option value="150000">Radeon RX 7600 – 150 000 Ft</option>
+      <option value="220000">GeForce RTX 4060 – 220 000 Ft</option>
+    </select>
+
+    <label>Memória (RAM)</label>
+    <select id="ram" onchange="calculate()" class="choice">
+      <option value="0">Válassz RAM-ot</option>
+      <option value="20000">16 GB DDR4 – 20 000 Ft</option>
+      <option value="35000">32 GB DDR4 – 35 000 Ft</option>
+      <option value="55000">32 GB DDR5 – 55 000 Ft</option>
+    </select>
+
+    <label>SSD tárhely</label>
+    <select id="ssd" onchange="calculate()" class="choice">
+      <option value="0">Válassz SSD-t</option>
+      <option value="18000">500 GB SSD – 18 000 Ft</option>
+      <option value="28000">1 TB SSD – 28 000 Ft</option>
+      <option value="48000">2 TB SSD – 48 000 Ft</option>
+    </select>
+
+    <label>Tápegység</label>
+    <select id="psu" onchange="calculate()" class="choice">
+      <option value="0">Válassz tápegységet</option>
+      <option value="22000">550 W – 22 000 Ft</option>
+      <option value="30000">650 W – 30 000 Ft</option>
+      <option value="42000">750 W – 42 000 Ft</option>
+    </select>
+
+    <style>
+      .choice {
+        width:100%;padding:13px;margin:9px 0 22px;
+        background:#090909;color:white;
+        border:1px solid #444;border-radius:5px;
+      }
+      #configurator label {
+        display:block;color:#c9a34a;font-weight:bold;
+      }
+    </style>
+
+    <div style="background:#090909;padding:22px;border-radius:8px;text-align:center">
+      <p style="color:#aaa">Becsült konfigurációs ár</p>
+      <h2 id="total" style="color:#c9a34a;font-size:32px">0 Ft</h2>
+      <p id="status" style="color:#999;font-size:13px">Válaszd ki az alkatrészeket!</p>
+    </div>
+
+    <button onclick="resetBuild()" style="width:100%;padding:14px;margin-top:18px;background:#c9a34a;border:0;font-weight:bold;cursor:pointer">
+      KONFIGURÁCIÓ TÖRLÉSE
+    </button>
+    <p style="font-size:11px;color:#777;margin-top:15px">
+      A feltüntetett árak kizárólag bemutató jellegű, nem ellenőrzött példák.
+      Az alkatrészek kompatibilitását külön ellenőrizni kell.
+    </p>
+  </div>
+</section>
+
+<script>
+function calculate() {
+  const ids = ['cpu','gpu','ram','ssd','psu'];
+  let total = 0;
+  let count = 0;
+
+  ids.forEach(id => {
+    const value = Number(document.getElementById(id).value);
+    total += value;
+    if (value > 0) count++;
+  });
+
+  document.getElementById('total').textContent =
+    total.toLocaleString('hu-HU') + ' Ft';
+
+  document.getElementById('status').textContent =
+    count === 5
+      ? 'Minden alkatrészt kiválasztottál!'
+      : count + ' / 5 alkatrész kiválasztva';
+}
+
+function resetBuild() {
+  ['cpu','gpu','ram','ssd','psu'].forEach(id => {
+    document.getElementById(id).selectedIndex = 0;
+  });
+  calculate();
+}
+</script>
+
 
 <section class="dark-section" id="components">
   <div class="section-top">
