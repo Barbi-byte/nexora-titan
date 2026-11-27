@@ -471,14 +471,23 @@ footer span{color:var(--gold)}
   max-width: 430px;
   height: 320px;
   object-fit: contain;
-  filter: drop-shadow(0 0 25px #c9a34a55);
+  filter: drop-shadow(0 0 20px #c9a34a88) drop-shadow(0 0 45px #c9a34a55);
+animation: titanGlow 3s ease-in-out infinite alternate;
   transition: transform 0.4s ease;
 }
 
 .showcase-pc-image:hover {
   transform: scale(1.05);
 }
-
+@keyframes titanGlow {
+  from {
+    filter: drop-shadow(0 0 15px #c9a34a66);
+  }
+  to {
+    filter: drop-shadow(0 0 35px #c9a34aff)
+            drop-shadow(0 0 60px #c9a34a66);
+  }
+}
 </style>
 
 <script>
