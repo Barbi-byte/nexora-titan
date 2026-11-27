@@ -466,6 +466,18 @@ footer span{color:var(--gold)}
     grid-template-columns:1fr;
   }
 }
+  .showcase-pc-image {
+  width: 90%;
+  max-width: 430px;
+  height: 320px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 25px #c9a34a55);
+  transition: transform 0.4s ease;
+}
+
+.showcase-pc-image:hover {
+  transform: scale(1.05);
+}
 
 </style>
 
@@ -583,7 +595,7 @@ function titanReset(){
 
   <div class="showcase-card">
     <div class="showcase-visual">
-      <div class="showcase-orbit">NT</div>
+      <img src="nexora-pc.png" alt="NEXORA TITAN X Gaming PC" class="showcase-pc-image">
       <span>GAMING PC</span>
     </div>
 
