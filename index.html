@@ -346,6 +346,127 @@ footer span{color:var(--gold)}
 @media(max-width:700px){
   .titan-builder{grid-template-columns:1fr}
 }
+  
+.titan-showcase{
+  max-width:1100px;
+  margin:70px auto;
+  padding:35px;
+  background:#080808;
+  color:white;
+}
+
+.showcase-header{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.showcase-header span{
+  color:#c9a34a;
+  letter-spacing:3px;
+  font-size:12px;
+}
+
+.showcase-header h2{
+  font-size:32px;
+  margin:15px 0;
+}
+
+.showcase-header p{
+  color:#aaa;
+}
+
+.showcase-card{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#151515;
+  border:1px solid #c9a34a;
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.showcase-visual{
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle,#302817,#090909 70%);
+  color:#c9a34a;
+  letter-spacing:4px;
+}
+
+.showcase-orbit{
+  width:170px;
+  height:170px;
+  border:2px solid #c9a34a;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:55px;
+  font-weight:bold;
+  box-shadow:0 0 35px #c9a34455;
+  margin-bottom:20px;
+}
+
+.showcase-info{
+  padding:35px;
+}
+
+.showcase-info h3{
+  color:#c9a34a;
+  font-size:27px;
+}
+
+.showcase-info p{
+  color:#aaa;
+}
+
+.showcase-line{
+  height:1px;
+  background:#c9a34a;
+  margin:25px 0;
+}
+
+.showcase-spec{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:13px 0;
+  border-bottom:1px solid #333;
+  font-size:12px;
+}
+
+.showcase-spec span{
+  color:#aaa;
+}
+
+.showcase-spec strong{
+  color:#c9a34a;
+}
+
+.showcase-price{
+  color:#c9a34a;
+  margin:25px 0 15px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.showcase-button{
+  display:inline-block;
+  padding:13px 22px;
+  background:#c9a34a;
+  color:#080808;
+  text-decoration:none;
+  font-weight:bold;
+  border-radius:5px;
+}
+
+@media(max-width:700px){
+  .showcase-card{
+    grid-template-columns:1fr;
+  }
+}
+
 </style>
 
 <script>
@@ -452,6 +573,39 @@ function titanReset(){
     </div>
   </div>
 </section>
+  
+<section id="showcase" class="titan-showcase">
+  <div class="showcase-header">
+    <span>NEXORA TITAN / SIGNATURE SERIES</span>
+    <h2>BUILT FOR PERFORMANCE.</h2>
+    <p>Precision engineering. Premium performance.</p>
+  </div>
+
+  <div class="showcase-card">
+    <div class="showcase-visual">
+      <div class="showcase-orbit">NT</div>
+      <span>GAMING PC</span>
+    </div>
+
+    <div class="showcase-info">
+      <h3>NEXORA TITAN X</h3>
+      <p>Custom Gaming Configuration</p>
+      <div class="showcase-line"></div>
+      <div class="showcase-spec">
+        <span>DESIGN</span><strong>BLACK / GOLD</strong>
+      </div>
+      <div class="showcase-spec">
+        <span>BUILD</span><strong>PREMIUM SERIES</strong>
+      </div>
+      <div class="showcase-spec">
+        <span>USAGE</span><strong>GAMING & WORK</strong>
+      </div>
+      <div class="showcase-price">CONFIGURE YOUR PC</div>
+      <a href="#configurator" class="showcase-button">BUILD YOUR PC →</a>
+    </div>
+  </div>
+</section>
+
 
 <section id="about">
   <div class="section-top">
