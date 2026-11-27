@@ -258,6 +258,9 @@ footer span{color:var(--gold)}
     <div class="builder-result">
       <div class="eyebrow">YOUR CUSTOM BUILD</div>
       <h3>CONFIGURATION SUMMARY</h3>
+      <div id="t-summary" class="t-summary">
+  <h3>KIVÁLASZTOTT ALKATRÉSZEK</h3>
+</div>
       <div id="t-status" class="t-status">Válaszd ki az alkatrészeket!</div>
       <div class="t-total" id="t-total">0 Ft</div>
       <p class="t-muted">Becsült alkatrészár</p>
@@ -282,6 +285,35 @@ footer span{color:var(--gold)}
 .builder-fields,.builder-result{
   background:#181818;border:1px solid #333;
   padding:25px;border-radius:10px;
+}
+  .t-summary{
+  margin:20px 0;
+  padding:18px;
+  background:#090909;
+  border:1px solid #c9a34a;
+  border-radius:8px;
+}
+
+.t-summary h3{
+  color:#c9a34a;
+  font-size:14px;
+  letter-spacing:1px;
+  margin-bottom:15px;
+}
+
+.summary-item{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid #333;
+  color:#fff;
+  font-size:13px;
+}
+
+.summary-item strong{
+  color:#c9a34a;
+  text-align:right;
 }
 .builder-fields label{
   display:block;color:#c9a34a;
