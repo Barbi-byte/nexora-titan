@@ -197,109 +197,186 @@ footer span{color:var(--gold)}
   </p>
 </section>
   
-<section id="configurator" style="background:#101010;padding:70px 8%;color:white">
-  <div style="text-align:center;margin-bottom:35px">
-    <p style="color:#c9a34a;letter-spacing:4px">BUILD YOUR DREAM PC</p>
-    <h2 style="font-size:35px">TITAN <span style="color:#c9a34a">CONFIGURATOR</span></h2>
-    <p style="color:#999">Állítsd össze a saját gamer PC-det!</p>
+
+<section id="configurator" class="dark-section" style="padding:75px 8%">
+  <div class="section-top">
+    <div class="eyebrow">NEXORA TITAN TECHNOLOGY</div>
+    <h2>TITAN <span>PC BUILDER</span></h2>
+    <p>Építsd össze a saját gamer számítógépedet!</p>
   </div>
 
-  <div style="max-width:700px;margin:auto;background:#181818;border:1px solid #c9a34a;padding:25px;border-radius:12px">
-    <label>Processzor</label>
-    <select id="cpu" onchange="calculate()" class="choice">
-      <option value="0">Válassz processzort</option>
-      <option value="65000">AMD Ryzen 5 5600 – 65 000 Ft</option>
-      <option value="85000">AMD Ryzen 5 7600 – 85 000 Ft</option>
-      <option value="125000">AMD Ryzen 7 7800X3D – 125 000 Ft</option>
-    </select>
+  <div class="titan-builder">
+    <div class="builder-fields">
+      <label>PROCESSZOR</label>
+      <select id="t-cpu" onchange="titanCalculate()">
+        <option value="">Válassz processzort</option>
+        <option value="65000" data-socket="AM4" data-ram="DDR4">Ryzen 5 5600 – 65 000 Ft</option>
+        <option value="85000" data-socket="AM5" data-ram="DDR5">Ryzen 5 7600 – 85 000 Ft</option>
+        <option value="125000" data-socket="AM5" data-ram="DDR5">Ryzen 7 7800X3D – 125 000 Ft</option>
+      </select>
 
-    <label>Videokártya</label>
-    <select id="gpu" onchange="calculate()" class="choice">
-      <option value="0">Válassz videokártyát</option>
-      <option value="95000">Radeon RX 6600 – 95 000 Ft</option>
-      <option value="150000">Radeon RX 7600 – 150 000 Ft</option>
-      <option value="220000">GeForce RTX 4060 – 220 000 Ft</option>
-    </select>
+      <label>ALAPLAP</label>
+      <select id="t-board" onchange="titanCalculate()">
+        <option value="">Válassz alaplapot</option>
+        <option value="35000" data-socket="AM4" data-ram="DDR4">AM4 B550 DDR4 – 35 000 Ft</option>
+        <option value="50000" data-socket="AM5" data-ram="DDR5">AM5 B650 DDR5 – 50 000 Ft</option>
+      </select>
 
-    <label>Memória (RAM)</label>
-    <select id="ram" onchange="calculate()" class="choice">
-      <option value="0">Válassz RAM-ot</option>
-      <option value="20000">16 GB DDR4 – 20 000 Ft</option>
-      <option value="35000">32 GB DDR4 – 35 000 Ft</option>
-      <option value="55000">32 GB DDR5 – 55 000 Ft</option>
-    </select>
+      <label>VIDEOKÁRTYA</label>
+      <select id="t-gpu" onchange="titanCalculate()">
+        <option value="">Válassz videokártyát</option>
+        <option value="95000" data-watt="450">Radeon RX 6600 – 95 000 Ft</option>
+        <option value="150000" data-watt="550">Radeon RX 7600 – 150 000 Ft</option>
+        <option value="220000" data-watt="550">GeForce RTX 4060 – 220 000 Ft</option>
+      </select>
 
-    <label>SSD tárhely</label>
-    <select id="ssd" onchange="calculate()" class="choice">
-      <option value="0">Válassz SSD-t</option>
-      <option value="18000">500 GB SSD – 18 000 Ft</option>
-      <option value="28000">1 TB SSD – 28 000 Ft</option>
-      <option value="48000">2 TB SSD – 48 000 Ft</option>
-    </select>
+      <label>MEMÓRIA</label>
+      <select id="t-ram" onchange="titanCalculate()">
+        <option value="">Válassz memóriát</option>
+        <option value="20000" data-ram="DDR4">16 GB DDR4 – 20 000 Ft</option>
+        <option value="35000" data-ram="DDR4">32 GB DDR4 – 35 000 Ft</option>
+        <option value="55000" data-ram="DDR5">32 GB DDR5 – 55 000 Ft</option>
+      </select>
 
-    <label>Tápegység</label>
-    <select id="psu" onchange="calculate()" class="choice">
-      <option value="0">Válassz tápegységet</option>
-      <option value="22000">550 W – 22 000 Ft</option>
-      <option value="30000">650 W – 30 000 Ft</option>
-      <option value="42000">750 W – 42 000 Ft</option>
-    </select>
+      <label>SSD</label>
+      <select id="t-ssd" onchange="titanCalculate()">
+        <option value="">Válassz SSD-t</option>
+        <option value="18000">500 GB SSD – 18 000 Ft</option>
+        <option value="28000">1 TB SSD – 28 000 Ft</option>
+        <option value="48000">2 TB SSD – 48 000 Ft</option>
+      </select>
 
-    <style>
-      .choice {
-        width:100%;padding:13px;margin:9px 0 22px;
-        background:#090909;color:white;
-        border:1px solid #444;border-radius:5px;
-      }
-      #configurator label {
-        display:block;color:#c9a34a;font-weight:bold;
-      }
-    </style>
-
-    <div style="background:#090909;padding:22px;border-radius:8px;text-align:center">
-      <p style="color:#aaa">Becsült konfigurációs ár</p>
-      <h2 id="total" style="color:#c9a34a;font-size:32px">0 Ft</h2>
-      <p id="status" style="color:#999;font-size:13px">Válaszd ki az alkatrészeket!</p>
+      <label>TÁPEGYSÉG</label>
+      <select id="t-psu" onchange="titanCalculate()">
+        <option value="">Válassz tápegységet</option>
+        <option value="22000" data-watt="550">550 W – 22 000 Ft</option>
+        <option value="30000" data-watt="650">650 W – 30 000 Ft</option>
+        <option value="42000" data-watt="750">750 W – 42 000 Ft</option>
+      </select>
     </div>
 
-    <button onclick="resetBuild()" style="width:100%;padding:14px;margin-top:18px;background:#c9a34a;border:0;font-weight:bold;cursor:pointer">
-      KONFIGURÁCIÓ TÖRLÉSE
-    </button>
-    <p style="font-size:11px;color:#777;margin-top:15px">
-      A feltüntetett árak kizárólag bemutató jellegű, nem ellenőrzött példák.
-      Az alkatrészek kompatibilitását külön ellenőrizni kell.
-    </p>
+    <div class="builder-result">
+      <div class="eyebrow">YOUR CUSTOM BUILD</div>
+      <h3>CONFIGURATION SUMMARY</h3>
+      <div id="t-status" class="t-status">Válaszd ki az alkatrészeket!</div>
+      <div class="t-total" id="t-total">0 Ft</div>
+      <p class="t-muted">Becsült alkatrészár</p>
+      <button onclick="titanReset()" class="t-reset">RESET CONFIGURATION</button>
+    </div>
   </div>
+
+  <p class="t-disclaimer">
+    FIGYELEM: Az árak bemutató jellegű, nem ellenőrzött példák.
+    A konfigurátor alapvető foglalat-, memória- és tápegység-ellenőrzést végez.
+    A tényleges kompatibilitást, méreteket, BIOS-támogatást és tápcsatlakozókat
+    vásárlás előtt külön ellenőrizni kell.
+  </p>
 </section>
 
-<script>
-function calculate() {
-  const ids = ['cpu','gpu','ram','ssd','psu'];
-  let total = 0;
-  let count = 0;
+<style>
+.titan-builder{
+  max-width:900px;margin:auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+.builder-fields,.builder-result{
+  background:#181818;border:1px solid #333;
+  padding:25px;border-radius:10px;
+}
+.builder-fields label{
+  display:block;color:#c9a34a;
+  font-size:12px;font-weight:bold;
+  letter-spacing:1px;margin-top:15px;
+}
+.builder-fields select{
+  width:100%;padding:13px;margin-top:7px;
+  color:white;background:#090909;
+  border:1px solid #444;border-radius:5px;
+}
+.builder-result{
+  border-color:#c9a34a;
+  display:flex;flex-direction:column;
+  justify-content:center;
+}
+.builder-result h3{margin:12px 0}
+.t-status{color:#ddd;font-size:14px;line-height:1.8}
+.t-total{color:#c9a34a;font-size:34px;font-weight:bold;margin-top:25px}
+.t-muted,.t-disclaimer{color:#888;font-size:12px}
+.t-reset{
+  margin-top:25px;padding:13px;
+  background:#c9a34a;border:0;
+  font-weight:bold;cursor:pointer;
+}
+.t-disclaimer{
+  max-width:900px;margin:20px auto 0;
+  line-height:1.7;
+}
+@media(max-width:700px){
+  .titan-builder{grid-template-columns:1fr}
+}
+</style>
 
-  ids.forEach(id => {
-    const value = Number(document.getElementById(id).value);
-    total += value;
-    if (value > 0) count++;
+<script>
+function titanCalculate(){
+  const ids=['cpu','board','gpu','ram','ssd','psu'];
+  const get=id=>document.getElementById('t-'+id);
+  const selected=ids.map(id=>get(id));
+  let total=0;
+  let messages=[];
+  let count=0;
+
+  selected.forEach(s=>{
+    if(s.value!==''){
+      total+=Number(s.value);
+      count++;
+    }
   });
 
-  document.getElementById('total').textContent =
-    total.toLocaleString('hu-HU') + ' Ft';
+  const cpu=get('cpu').selectedOptions[0];
+  const board=get('board').selectedOptions[0];
+  const ram=get('ram').selectedOptions[0];
+  const gpu=get('gpu').selectedOptions[0];
+  const psu=get('psu').selectedOptions[0];
 
-  document.getElementById('status').textContent =
-    count === 5
-      ? 'Minden alkatrészt kiválasztottál!'
-      : count + ' / 5 alkatrész kiválasztva';
+  if(cpu.value && board.value){
+    if(cpu.dataset.socket!==board.dataset.socket){
+      messages.push('⚠️ A processzor és az alaplap foglalata nem egyezik!');
+    }
+    if(cpu.dataset.ram!==board.dataset.ram){
+      messages.push('⚠️ A processzor és az alaplap memória-generációja nem egyezik!');
+    }
+  }
+
+  if(board.value && ram.value && board.dataset.ram!==ram.dataset.ram){
+    messages.push('⚠️ A RAM nem kompatibilis az alaplappal!');
+  }
+
+  if(gpu.value && psu.value &&
+     Number(psu.dataset.watt)<Number(gpu.dataset.watt)){
+    messages.push('⚠️ A tápegység teljesítménye kevés lehet ehhez a videokártyához!');
+  }
+
+  if(messages.length===0 && count===6){
+    messages.push('✓ Az alapvető kompatibilitási ellenőrzés sikeres!');
+  }else if(messages.length===0){
+    messages.push(count+' / 6 alkatrész kiválasztva.');
+  }
+
+  document.getElementById('t-total').textContent=
+    total.toLocaleString('hu-HU')+' Ft';
+
+  document.getElementById('t-status').innerHTML=
+    messages.map(m=>'<div>'+m+'</div>').join('');
 }
 
-function resetBuild() {
-  ['cpu','gpu','ram','ssd','psu'].forEach(id => {
-    document.getElementById(id).selectedIndex = 0;
+function titanReset(){
+  ['cpu','board','gpu','ram','ssd','psu'].forEach(id=>{
+    document.getElementById('t-'+id).selectedIndex=0;
   });
-  calculate();
+  titanCalculate();
 }
 </script>
+
 
 
 <section class="dark-section" id="components">
