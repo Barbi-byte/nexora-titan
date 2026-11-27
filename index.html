@@ -378,7 +378,16 @@ footer span{color:var(--gold)}
 .showcase-card{
   display:grid;
   grid-template-columns:1fr 1fr;
-  background:#151515;
+  background: linear-gradient(
+  120deg,
+  #151515,
+  #29200f,
+  #151515,
+  #302411,
+  #151515
+);
+background-size: 300% 300%;
+animation: titanBackground 8s ease infinite;
   border:1px solid #c9a34a;
   border-radius:12px;
   overflow:hidden;
@@ -489,6 +498,17 @@ animation: titanGlow 3s ease-in-out infinite alternate;
   to {
     filter: drop-shadow(0 0 35px #c9a34aff)
             drop-shadow(0 0 60px #c9a34a66);
+  }
+}
+  @keyframes titanBackground {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
   }
 }
 </style>
