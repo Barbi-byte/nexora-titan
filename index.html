@@ -1069,7 +1069,34 @@ function titanReset(){
     <option>AM4 B550</option>
     <option>AM5 B650</option>
   </select>
-
+<label>MEMORY (RAM)</label>
+<select id="room-ram">
+  <option value="">Select RAM</option>
+  <option>16GB DDR4</option>
+  <option>32GB DDR4</option>
+  <option>32GB DDR5</option>
+</select>
+     <label>MEMORY (RAM)</label>
+<select id="room-ram">
+  <option value="">Select RAM</option>
+  <option>16GB DDR4</option>
+  <option>32GB DDR4</option>
+  <option>32GB DDR5</option>
+</select>
+        <label>STORAGE (SSD)</label>
+<select id="room-ssd">
+  <option value="">Select SSD</option>
+  <option>500GB NVMe SSD</option>
+  <option>1TB NVMe SSD</option>
+  <option>2TB NVMe SSD</option>
+</select>
+       <label>POWER SUPPLY (PSU)</label>
+<select id="room-psu">
+  <option value="">Select PSU</option>
+  <option>550W 80+ Bronze</option>
+  <option>650W 80+ Gold</option>
+  <option>750W 80+ Gold</option>
+</select> 
 </div>
     </div>
 
@@ -1084,26 +1111,40 @@ function titanReset(){
 </footer>
 <script>
 function updateRoomStatus() {
-  const cpu = document.getElementById("room-cpu").value;
-  const gpu = document.getElementById("room-gpu").value;
-  const board = document.getElementById("room-board").value;
+  const parts = [
+    "room-cpu",
+    "room-gpu",
+    "room-board",
+    "room-ram",
+    "room-ssd",
+    "room-psu"
+  ];
 
-  const selected = [cpu, gpu, board].filter(Boolean).length;
+  const selected = parts.filter(id =>
+    document.getElementById(id).value !== ""
+  ).length;
 
   const status = document.getElementById("room-status");
 
   if (selected === 0) {
     status.textContent = "STATUS: WAITING FOR PARTS";
-  } else if (selected < 3) {
-    status.textContent = "STATUS: " + selected + "/3 COMPONENTS SELECTED";
+  } else if (selected < 6) {
+    status.textContent = "STATUS: " + selected + "/6 COMPONENTS SELECTED";
   } else {
     status.textContent = "STATUS: ALL COMPONENTS SELECTED";
   }
 }
 
-document.getElementById("room-cpu").addEventListener("change", updateRoomStatus);
-document.getElementById("room-gpu").addEventListener("change", updateRoomStatus);
-document.getElementById("room-board").addEventListener("change", updateRoomStatus);
+[
+  "room-cpu",
+  "room-gpu",
+  "room-board",
+  "room-ram",
+  "room-ssd",
+  "room-psu"
+].forEach(id => {
+  document.getElementById(id).addEventListener("change", updateRoomStatus);
+});
 </script>
 </body>
 </html>
