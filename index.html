@@ -821,6 +821,39 @@ animation: titanGlow 3s ease-in-out infinite alternate;
   border-color: #d7baff;
   box-shadow: 0 0 12px #9b5cff88;
 }
+  .selected-components {
+  margin-top: 30px;
+  padding: 20px;
+  background: #100d1c;
+  border: 1px solid #7945bb;
+  border-radius: 10px;
+  box-shadow: 0 0 18px #9b5cff33;
+}
+
+.selected-components h3 {
+  color: #d7baff;
+  font-size: 15px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.selected-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #302044;
+  font-size: 12px;
+}
+
+.selected-item span {
+  color: #999;
+}
+
+.selected-item strong {
+  color: #d7baff;
+  text-align: right;
+}
 </style>
 
 <script>
@@ -1096,7 +1129,14 @@ function titanReset(){
   <option>550W 80+ Bronze</option>
   <option>650W 80+ Gold</option>
   <option>750W 80+ Gold</option>
-</select> 
+</select>
+    <label>POWER SUPPLY (PSU)</label>
+<select id="room-psu">
+  <option value="">Select PSU</option>
+  <option>550W 80+ Bronze</option>
+  <option>650W 80+ Gold</option>
+  <option>750W 80+ Gold</option>
+</select>    
 </div>
     </div>
 
@@ -1133,6 +1173,23 @@ function updateRoomStatus() {
   } else {
     status.textContent = "STATUS: ALL COMPONENTS SELECTED";
   }
+    document.getElementById("summary-cpu").textContent =
+    document.getElementById("room-cpu").value || "Not selected";
+
+  document.getElementById("summary-gpu").textContent =
+    document.getElementById("room-gpu").value || "Not selected";
+
+  document.getElementById("summary-board").textContent =
+    document.getElementById("room-board").value || "Not selected";
+
+  document.getElementById("summary-ram").textContent =
+    document.getElementById("room-ram").value || "Not selected";
+
+  document.getElementById("summary-ssd").textContent =
+    document.getElementById("room-ssd").value || "Not selected";
+
+  document.getElementById("summary-psu").textContent =
+    document.getElementById("room-psu").value || "Not selected";
 }
 
 [
