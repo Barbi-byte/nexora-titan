@@ -777,6 +777,50 @@ animation: titanGlow 3s ease-in-out infinite alternate;
     text-align: center;
   }
 }
+  /* COMPONENT SELECTION PANEL */
+
+.component-panel {
+  width: 280px;
+  padding: 25px;
+  background: linear-gradient(145deg, #191329, #090811);
+  border: 1px solid #9b5cff;
+  border-radius: 12px;
+  box-shadow: 0 0 25px #9b5cff55;
+}
+
+.component-panel h3 {
+  color: #d7baff;
+  letter-spacing: 2px;
+  font-size: 17px;
+}
+
+.component-panel p {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+.component-panel label {
+  display: block;
+  color: #bd8cff;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin: 18px 0 8px;
+}
+
+.component-panel select {
+  width: 100%;
+  padding: 12px;
+  background: #100d1c;
+  color: white;
+  border: 1px solid #7945bb;
+  border-radius: 5px;
+  outline: none;
+}
+
+.component-panel select:focus {
+  border-color: #d7baff;
+  box-shadow: 0 0 12px #9b5cff88;
+}
 </style>
 
 <script>
@@ -998,6 +1042,35 @@ function titanReset(){
         <p>Your machine is waiting for its components.</p>
         <span>STATUS: WAITING FOR PARTS</span>
       </div>
+      <div class="component-panel">
+
+  <h3>COMPONENT SELECTION</h3>
+  <p>Choose your hardware</p>
+
+  <label>PROCESSOR (CPU)</label>
+  <select id="room-cpu">
+    <option value="">Select CPU</option>
+    <option>Ryzen 5 5600</option>
+    <option>Ryzen 5 7600</option>
+    <option>Ryzen 7 7800X3D</option>
+  </select>
+
+  <label>GRAPHICS CARD (GPU)</label>
+  <select id="room-gpu">
+    <option value="">Select GPU</option>
+    <option>Radeon RX 6600</option>
+    <option>Radeon RX 7600</option>
+    <option>GeForce RTX 4060</option>
+  </select>
+
+  <label>MOTHERBOARD</label>
+  <select id="room-board">
+    <option value="">Select motherboard</option>
+    <option>AM4 B550</option>
+    <option>AM5 B650</option>
+  </select>
+
+</div>
     </div>
 
   </div>
