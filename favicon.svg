@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="18" fill="#090909"/>
+  <rect x="3" y="3" width="94" height="94" rx="15"
+        fill="none" stroke="#c9a34a" stroke-width="3"/>
+  <text x="50" y="62"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="35"
+        font-weight="bold"
+        fill="#c9a34a">NT</text>
+</svg>
