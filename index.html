@@ -1040,7 +1040,7 @@ function titanReset(){
       <div class="room-console">
         <h3>YOUR BUILD STARTS HERE</h3>
         <p>Your machine is waiting for its components.</p>
-        <span>STATUS: WAITING FOR PARTS</span>
+        <span id="room-status">STATUS: WAITING FOR PARTS</span>
       </div>
       <div class="component-panel">
 
@@ -1082,6 +1082,28 @@ function titanReset(){
   <div>© 2026 <span>NEXORA TITAN</span></div>
   <div>PREMIUM PC BUILDING & TECHNOLOGY</div>
 </footer>
+<script>
+function updateRoomStatus() {
+  const cpu = document.getElementById("room-cpu").value;
+  const gpu = document.getElementById("room-gpu").value;
+  const board = document.getElementById("room-board").value;
 
+  const selected = [cpu, gpu, board].filter(Boolean).length;
+
+  const status = document.getElementById("room-status");
+
+  if (selected === 0) {
+    status.textContent = "STATUS: WAITING FOR PARTS";
+  } else if (selected < 3) {
+    status.textContent = "STATUS: " + selected + "/3 COMPONENTS SELECTED";
+  } else {
+    status.textContent = "STATUS: ALL COMPONENTS SELECTED";
+  }
+}
+
+document.getElementById("room-cpu").addEventListener("change", updateRoomStatus);
+document.getElementById("room-gpu").addEventListener("change", updateRoomStatus);
+document.getElementById("room-board").addEventListener("change", updateRoomStatus);
+</script>
 </body>
 </html>
