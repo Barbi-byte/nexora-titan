@@ -136,6 +136,9 @@ footer span{color:var(--gold)}
     <a href="#components">Alkatrészek</a>
     <a href="#about">Rólunk</a>
     <a href="#contact">Kapcsolat</a>
+    <a href="#build-room" class="build-room-nav">
+  ✦ BUILD ROOM
+</a>
   </nav>
 </header>
 
@@ -622,6 +625,158 @@ animation: titanGlow 3s ease-in-out infinite alternate;
     padding: 60px 5%;
   }
 }
+  .build-room-nav {
+  color: #b98cff !important;
+  border: 1px solid #9b5cff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 0 12px #9b5cff66;
+  transition: 0.3s ease;
+}
+
+.build-room-nav:hover {
+  background: #9b5cff;
+  color: #080808 !important;
+  box-shadow: 0 0 25px #9b5cff;
+}
+  /* NEXORA BUILD ROOM */
+
+.build-room {
+  padding: 90px 6%;
+  background: #070710;
+  color: white;
+}
+
+.room-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.room-heading span {
+  color: #b98cff;
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+.room-heading h2 {
+  font-size: 38px;
+  letter-spacing: 4px;
+  margin: 15px 0;
+  text-shadow: 0 0 18px #9b5cff;
+}
+
+.room-heading p {
+  color: #999;
+}
+
+.neon-room {
+  position: relative;
+  min-height: 470px;
+  padding: 50px;
+  overflow: hidden;
+  border: 1px solid #7945bb;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 50% 100%, #38205c 0%, transparent 55%),
+    linear-gradient(135deg, #101020, #080810 65%, #17102a);
+  box-shadow: 0 0 30px #8b45d455,
+              inset 0 0 35px #8b45d422;
+}
+
+.room-light {
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 2px;
+  background: #bd8cff;
+  box-shadow: 0 0 20px #bd8cff,
+              0 0 45px #9b5cff;
+}
+
+.room-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  min-height: 370px;
+}
+
+.empty-pc {
+  width: 190px;
+  height: 310px;
+  border: 2px solid #a66cff;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #252039, #080810);
+  box-shadow: 0 0 25px #9b5cff88,
+              inset 0 0 25px #9b5cff22;
+  padding: 18px;
+  text-align: center;
+}
+
+.pc-top {
+  color: #d7baff;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.pc-fan {
+  margin: 35px auto 20px;
+  width: 90px;
+  height: 90px;
+  border: 3px solid #b98cff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #e2caff;
+  font-size: 35px;
+  box-shadow: 0 0 20px #9b5cff;
+}
+
+.pc-inside {
+  color: #9c83c0;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 30px;
+}
+
+.room-console h3 {
+  color: #c9a4ff;
+  letter-spacing: 2px;
+}
+
+.room-console p {
+  color: #aaa;
+}
+
+.room-console span {
+  display: inline-block;
+  margin-top: 20px;
+  color: #bd8cff;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+  @media (max-width: 700px) {
+  .room-content {
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .neon-room {
+    padding: 30px 15px;
+  }
+
+  .room-heading h2 {
+    font-size: 26px;
+  }
+
+  .room-console {
+    text-align: center;
+  }
+}
 </style>
 
 <script>
@@ -816,6 +971,37 @@ function titanReset(){
   <h2>LET'S BUILD <span>SOMETHING.</span></h2>
   <p>Kérdésed vagy ötleted van? Hamarosan itt találod az elérhetőségünket.</p>
   <a class="btn" href="#home">VISSZA A FŐOLDALRA</a>
+</section>
+  <section id="build-room" class="build-room">
+
+  <div class="room-heading">
+    <span>NEXORA TITAN EXPERIENCE</span>
+    <h2>BUILD YOUR OWN PC</h2>
+    <p>Welcome to your personal PC building laboratory.</p>
+  </div>
+
+  <div class="neon-room">
+
+    <div class="room-light"></div>
+
+    <div class="room-content">
+      <div class="empty-pc">
+        <div class="pc-top">NEXORA</div>
+        <div class="pc-fan">✦</div>
+        <div class="pc-inside">
+          EMPTY SYSTEM
+        </div>
+      </div>
+
+      <div class="room-console">
+        <h3>YOUR BUILD STARTS HERE</h3>
+        <p>Your machine is waiting for its components.</p>
+        <span>STATUS: WAITING FOR PARTS</span>
+      </div>
+    </div>
+
+  </div>
+
 </section>
 </main>
 
